@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=clean-bundles-20261027" />
+<link rel="stylesheet" href="assets/css/style.css?v=ordering-refinements-20261130" />
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Skip to content</a>
@@ -21,6 +21,7 @@
       <li><a href="#menu">Menu</a></li>
       <li><a href="#favorites">My favorites</a></li>
       <li><a href="#catering-request" data-open-catering>Catering</a></li>
+      <li><a href="#faq">FAQ</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#order" class="nav-cta">Build a Bundle</a></li>
     </ul>
@@ -34,7 +35,7 @@
     <span class="eyebrow">Home-cooked. Made for your week.</span>
     <h1>A little less prep.<br>A lot more <em>flavor.</em></h1>
     <p class="lead">Four entrees, your favorite sides, and one less thing on your plate. December meal prep is here.</p>
-    <div class="btn-row"><a href="#order" class="btn btn-primary">Build a Bundle &rarr;</a><a href="#catering-request" class="hero-catering" data-open-catering>Planning an event? Catering &rarr;</a></div>
+    <div class="btn-row"><a href="#order" class="btn btn-primary">Build a Meal Bundle</a><a href="#catering-request" class="btn btn-outline" data-open-catering>Request Catering</a></div>
   </div>
   <div class="hero-media"><img src="assets/images/meal-prep-four-up.jpg" alt="Four freshly prepared Plated by Patrice meals" fetchpriority="high" /><span>From Patrice’s kitchen</span></div>
 </section>
@@ -80,7 +81,7 @@
           <div class="request-field request-field-wide"><label for="alaNotes">Allergies, dietary needs or other notes (optional)</label><textarea id="alaNotes" maxlength="2000" rows="2"></textarea></div>
         </div>
         <div style="position:absolute;left:-10000px" aria-hidden="true"><label for="alaWebsite">Leave blank</label><input id="alaWebsite" tabindex="-1" autocomplete="off"></div>
-        <p class="request-disclosure">This sends a separate request to Patrice’s private dashboard with email and phone alerts. Patrice confirms availability, pickup and the final price before payment.</p>
+        <p class="request-disclosure">Your request goes directly to Patrice. She will confirm availability, pickup and the final price before payment.</p>
         <button type="submit" class="btn btn-primary">Submit soup &amp; chili request</button>
         <p id="aLaCarteStatus" class="request-status" role="status" aria-live="polite"></p>
       </form>
@@ -196,7 +197,7 @@
         <ol>
           <li><strong>Build your weeks.</strong><span>Include any menu weeks. Choose four entrees per bundle with your sides and extras.</span></li>
           <li><strong>Review everything together.</strong><span>Check each week's bundles, upgrades, pickup preference, and the combined estimate.</span></li>
-          <li><strong>Submit your request.</strong><span>Your request goes directly to Patrice’s private order dashboard. Wait for her confirmation.</span></li>
+          <li><strong>Submit your request.</strong><span>Your request goes directly to Patrice. Wait for her confirmation before paying.</span></li>
           <li><strong>Pay after confirmation.</strong><span>Arrange payment with Patrice once your request is confirmed.</span></li>
         </ol>
         <p>Submitting saves your request; it does not reserve a bundle or confirm an order. Patrice confirms availability and the final total. Payments are arranged separately.</p>
@@ -264,6 +265,17 @@
   </div>
 </section>
 
+<section id="faq" class="alt-bg">
+  <div class="container faq-content">
+    <div class="section-head"><span class="section-tag">Before you order</span><h2>A few helpful answers.</h2></div>
+    <details class="payment-details"><summary>When should I order?</summary><p>Send your meal prep request by Friday for Sunday pickup. Choose from the menu weeks listed above. Patrice confirms availability before your order is final.</p></details>
+    <details class="payment-details"><summary>Where and when do I pick up?</summary><p>You can include a preferred Sunday pickup time with your request. Patrice will confirm the pickup time and location directly with you.</p></details>
+    <details class="payment-details"><summary>Can I request changes for allergies or dietary needs?</summary><p>Add these details to your request before submitting. Patrice will check what is possible and confirm with you. Submitting a note does not guarantee an accommodation.</p></details>
+    <details class="payment-details"><summary>When do I pay?</summary><p>Wait for Patrice to confirm availability and your final total. No payment is collected by the request forms. After confirmation, arrange payment directly with Patrice.</p></details>
+    <details class="payment-details"><summary>How do I know my request went through?</summary><p>Look for “Request received” and your reference number after submitting. Keep that reference for follow-up. Your request still needs Patrice’s confirmation. If you see an error, retry or <a href="sms:+13137271187">text Patrice at 313-727-1187</a>.</p></details>
+  </div>
+</section>
+
 <section class="alt-bg" id="gallery">
   <div class="container">
     <div class="section-head">
@@ -322,7 +334,7 @@
         <span class="section-tag">Real Clients, Real Orders</span>
         <h2>Made to order, picked up by name</h2>
         <p>Every bundle is portioned and labeled for the person it's going to — not a generic tray. When your order's ready, it has your name on it.</p>
-        <p>This week's pickups included wings, salmon, chicken pasta, green beans, and mashed potatoes — all packed fresh the same day.</p>
+        <p>A look at past orders: wings, salmon, chicken pasta, green beans, and mashed potatoes. Check the current menu for available dishes.</p>
         <div class="chip-row">
           <span class="chip">Labeled per client</span>
           <span class="chip">Same-day fresh</span>
@@ -359,7 +371,7 @@
 </footer>
 
 <script src="assets/js/menu-data.js?v=december-2026-1"></script>
-<script src="assets/js/main.js?v=clean-bundles-20261027"></script>
+<script src="assets/js/main.js?v=ordering-refinements-20261130"></script>
 <script src="assets/js/a-la-carte.js?v=december-2026-1"></script>
 </body>
 </html>

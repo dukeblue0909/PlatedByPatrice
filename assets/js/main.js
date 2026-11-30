@@ -1,15 +1,18 @@
 const REQUEST_ENDPOINT = 'https://plated-by-patrice-requests.dariouswaters.chatgpt.site/api/submit';
 async function submitWebsiteRequest(payload, button, status) {
   button.disabled = true;
+  status.dataset.state = 'pending';
   status.textContent = 'Saving your request…';
   try {
     const response = await fetch(REQUEST_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: AbortSignal.timeout(25000) });
     const result = await response.json();
     if (!response.ok || !result.ok) throw new Error(result.error || 'We could not confirm receipt. Please retry or text Patrice.');
+    status.dataset.state = 'success';
     status.textContent = `Request received! Reference ${result.reference}. Patrice will confirm availability, final pricing, and pickup details. Please wait for confirmation before paying.`;
     button.textContent = 'Request received ✓';
     return true;
   } catch (error) {
+    status.dataset.state = 'error';
     status.textContent = `${error.name === 'TimeoutError' || error.name === 'TypeError' ? 'Connection interrupted. Please retry or text Patrice.' : error.message} Retrying this request will not create a duplicate.`;
     button.disabled = false;
     return false;
@@ -813,3 +816,4 @@ if (cateringForm) {
 for (const link of document.querySelectorAll("[data-open-catering]")) {
   link.addEventListener("click", () => { document.getElementById("catering-request").open = true; });
 }
+
