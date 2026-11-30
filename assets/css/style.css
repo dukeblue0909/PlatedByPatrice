@@ -1447,3 +1447,11 @@ section { padding: 58px 0; }
  body { padding-bottom: 0; }
  .request-guide { position: static; }
 }
+
+
+/* Ordering refinements — November 30, 2026 */
+.clean-hero .btn-outline { background: transparent; color: var(--ink); border: 2px solid currentColor; }
+.clean-hero .btn-outline:hover { background: #f8eedf; }
+.faq-content { max-width: 900px; }
+.request-status[data-state="success"] { padding: 1rem; border: 2px solid #346342; border-radius: 12px; background: #edf7ee; color: #20492c; font-weight: 600; }
+.request-status[data-state="error"] { padding: .75rem; border-left: 3px solid #9b3026; color: #78261f; }
