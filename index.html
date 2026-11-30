@@ -33,7 +33,7 @@
   <div class="hero-content">
     <span class="eyebrow">Home-cooked. Made for your week.</span>
     <h1>A little less prep.<br>A lot more <em>flavor.</em></h1>
-    <p class="lead">Four entrees, your favorite sides, and one less thing on your plate. November meal prep is here.</p>
+    <p class="lead">Four entrees, your favorite sides, and one less thing on your plate. December meal prep is here.</p>
     <div class="btn-row"><a href="#order" class="btn btn-primary">Build a Bundle &rarr;</a><a href="#catering-request" class="hero-catering" data-open-catering>Planning an event? Catering &rarr;</a></div>
   </div>
   <div class="hero-media"><img src="assets/images/meal-prep-four-up.jpg" alt="Four freshly prepared Plated by Patrice meals" fetchpriority="high" /><span>From Patrice’s kitchen</span></div>
@@ -41,7 +41,7 @@
 <div class="container"><div class="ordering-schedule" aria-label="Weekly ordering schedule">
   <div><small>01 / ORDER BY</small><strong>Friday</strong><p>Place your weekly request by Friday.</p></div>
   <div><small>02 / PICKUP</small><strong>Sunday</strong><p>Patrice will confirm your pickup time.</p></div>
-  <div><small>03 / YOUR BUNDLE</small><strong>Any 4 entrees · $65</strong><p>Catfish +$2 · Salmon +$3 per entree.</p></div>
+  <div><small>03 / YOUR BUNDLE</small><strong>Any 4 entrees · $65</strong><p>Corned beef / salmon +$3 · Catfish +$2 per entree, when offered.</p></div>
 </div></div>
 
 <section id="menu">
@@ -52,20 +52,41 @@
       <p>Choose a menu week, then mix and match four entrees per bundle. Submit your selections below. Patrice will confirm the details.</p>
     </div>
 
-    <p class="menu-note"><strong>November schedule:</strong> Bundles are available for the weeks of November 2, 9, and 16, 2026. No meal prep bundles the weeks of November 23 or November 30.</p>
+    <p class="menu-note"><strong>December 2026 schedule:</strong> Bundles are available for the weeks of December 7, 14, and 21. No meal prep bundles the week of December 28.</p>
 
     <div class="menu-week-picker">
       <label for="menuWeek">Choose your menu week</label>
       <select id="menuWeek" aria-describedby="menuWeekHelp" hidden></select>
       <p id="menuWeekHelp">Four entrees per bundle, in any combination. Each week has its own choices.</p>
     </div>
-    <div class="menu-banner" id="menuBanner">November 2026 Meal Prep &nbsp;|&nbsp; $65 per bundle &nbsp;|&nbsp; Choose any 4 entrees</div>
+    <div class="menu-banner" id="menuBanner">December 2026 Meal Prep &nbsp;|&nbsp; $65 per bundle &nbsp;|&nbsp; Choose any 4 entrees</div>
     <div class="menu-photo"><img src="assets/images/catering-spread-wide.jpg" alt="A spread of dishes from Patrice’s kitchen" loading="lazy" /><p>From our kitchen · Gallery photo; see the menu below for this week’s dishes.</p></div>
     <div class="menu-grid" id="weeklyMenuCards"></div>
-    <noscript><p class="menu-note">Text Patrice at <a href="sms:+13137271187">313-727-1187</a> for the November menus. Each $65 bundle includes four entrees; upgrades cost extra.</p></noscript>
+    <noscript><p class="menu-note">Text Patrice at <a href="sms:+13137271187">313-727-1187</a> for the December menus. Each $65 bundle includes four entrees; upgrades cost extra.</p></noscript>
 
     <p class="menu-note"><strong>Options change weekly.</strong> Patrice will confirm availability, your final price, and pickup time by text.</p>
     <div class="menu-cta"><a id="buildSelectedMenu" href="#order" class="btn btn-primary">Build This Week’s Bundle &rarr;</a></div>
+    <details class="payment-details" id="a-la-carte">
+      <summary>December 21 a la carte: soup &amp; chili · $6 per 16 oz container</summary>
+      <form id="aLaCarteForm" class="request-card">
+        <h3>Separate soup &amp; chili request</h3>
+        <p><strong>Week of December 21, 2026 only.</strong> Cheddar broccoli soup or turkey/beef chili without toppings: $6 per 16 oz container. These are purchased separately and are not included in the four-entree bundle. No bundle purchase is required.</p>
+        <div id="aLaCarteItems" class="request-fields"></div>
+        <p id="aLaCarteEstimate" class="request-estimate" role="status" aria-live="polite"></p>
+        <div class="request-fields">
+          <div class="request-field"><label for="alaName">Your name (required)</label><input id="alaName" autocomplete="name" maxlength="80" required></div>
+          <div class="request-field"><label for="alaContact">Reply phone number (required)</label><input id="alaContact" type="tel" autocomplete="tel" maxlength="30" required></div>
+          <div class="request-field request-field-wide"><label for="alaPickup">Sunday pickup time preference (optional)</label><input id="alaPickup" maxlength="120" placeholder="Patrice will confirm your pickup time"></div>
+          <div class="request-field request-field-wide"><label for="alaNotes">Allergies, dietary needs or other notes (optional)</label><textarea id="alaNotes" maxlength="2000" rows="2"></textarea></div>
+        </div>
+        <div style="position:absolute;left:-10000px" aria-hidden="true"><label for="alaWebsite">Leave blank</label><input id="alaWebsite" tabindex="-1" autocomplete="off"></div>
+        <p class="request-disclosure">This sends a separate request to Patrice’s private dashboard with email and phone alerts. Patrice confirms availability, pickup and the final price before payment.</p>
+        <button type="submit" class="btn btn-primary">Submit soup &amp; chili request</button>
+        <p id="aLaCarteStatus" class="request-status" role="status" aria-live="polite"></p>
+      </form>
+      <noscript><p>Text Patrice at <a href="sms:+13137271187">313-727-1187</a> to request soup or chili.</p></noscript>
+    </details>
+
   </div>
 </section>
 
@@ -337,8 +358,10 @@
   <p>Weekly meal prep &amp; catering &middot; <a href="sms:+13137271187">Text 313-727-1187</a></p>
 </footer>
 
-<script src="assets/js/menu-data.js?v=november-2026"></script>
+<script src="assets/js/menu-data.js?v=december-2026-1"></script>
 <script src="assets/js/main.js?v=clean-bundles-20261027"></script>
+<script src="assets/js/a-la-carte.js?v=december-2026-1"></script>
 </body>
 </html>
+
 

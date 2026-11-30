@@ -1,6 +1,6 @@
 # Plated by Patrice
 
-Static HTML/CSS/JS storefront hosted by GitHub Pages at https://www.platedbypatrice.com. No new paid service or frontend dependency is required for the October 2026 experience update.
+Static HTML/CSS/JS storefront hosted by GitHub Pages at https://www.platedbypatrice.com. No new paid service or frontend dependency is required for monthly menu updates.
 
 ## Customer experience
 
@@ -10,7 +10,11 @@ The builder has three editable steps: weeks and bundle quantities; four entree s
 
 ## Menus
 
-`assets/js/menu-data.js` drives the menu, required choices, estimates, and requests. November 2, 9, and 16, 2026 were transcribed from NOVEMBER 2026 MENUS - PLATED BY PATRICE.docx. Bundles are $65 for four entrees; catfish is +$2 and salmon is +$3 per selected entree. The November 9 wing flavor “Asian Garlic Parm” preserves the document wording. There are no meal prep bundles November 23 or November 30; these weeks are displayed as a notice and excluded from order selections.
+**Current: December 2026.** Start with [the project index](docs/PROJECT-INDEX.md) for file locations and the monthly update checklist, or [the menu archive](menus/README.md) for dated release notes.
+
+`assets/js/menu-data.js` drives the menu, required choices, estimates, and requests. December 7, 14 and 21, 2026 are available at $65 per four-entree bundle. December 28 has no bundles and is excluded from choices. Exact upgrade prices and source notes are in [the December release](menus/2026/12-December/README.md).
+
+December 21 soup and plain chili are separately priced at $6 per 16 oz container. Their independent form uses `assets/js/a-la-carte.js`; they never count as bundle entrees. No bundle purchase is required. They use the same private request workflow and alerts, and no payment is collected.
 
 The dated menu defaults using the Detroit calendar, with Sundays opening the upcoming Monday. Outside the supplied date range it shows the next available menu or the last supplied menu; explicit week labels and confirmation requirements remain visible. Add new dated menus and update the schedule notice when rolling forward. Do not infer availability from an old menu.
 
@@ -36,9 +40,13 @@ A saved request is not a confirmed order. Customers wait for Patrice before payi
 - `index.html`: responsive storefront, wizard markup, review, catering, payment alternatives
 - `assets/css/style.css`: existing styles plus cleaner storefront and builder overrides
 - `assets/js/main.js`: menu rendering, bundle builder, wizard, favorites, review and submission
-- `assets/js/menu-data.js`: dated menu definitions and prices
+- `assets/js/menu-data.js`: active dated menu definitions and prices
+- `assets/js/a-la-carte.js`: separate container requests
+- `menus/`: dated archives and release notes
+- `docs/PROJECT-INDEX.md`: project file map and monthly update checklist
 - `design-preview.html`: separate earlier design concept; not the ordering homepage
 
 No build or install step. Serve with `python -m http.server 8000` for local preview. Update the stylesheet/script release query parameters with incompatible changes. Validate syntax with `node --check assets/js/main.js` and `node --check assets/js/menu-data.js`, then browser-check required choices, integer totals, favorite compatibility and deletion, blocked storage, multiweek review, submission errors/retries, catering, and mobile layouts. Mock backend submissions.
 
 Publish the exact checked source to the `main` branch; GitHub Pages performs the build and deployment. Keep CNAME unchanged.
+
