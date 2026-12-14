@@ -1,5 +1,6 @@
 // Separately priced December containers never count toward a four-entree bundle.
-(() => {
+(async () => {
+  await window.PatriceAvailability.ready;
   const menu = window.PATRICE_A_LA_CARTE;
   const form = document.getElementById('aLaCarteForm');
   if (!menu || !form) return;
@@ -28,7 +29,7 @@
     if (!/^\+?[\d\s().-]+$/.test(contact) || digits.length < 7 || digits.length > 15) { status.textContent = 'Enter a valid reply phone number.'; return; }
     if (!selected.length) { status.textContent = 'Choose at least one soup or chili container.'; return; }
     const pickup = document.getElementById('alaPickup').value.trim();
-    const payload = { customer, contact, type: 'Bundle', quantity: selected.reduce((n, item) => n + item.quantity, 0), guests: 0,
+    const payload = { customer, contact, type: 'Bundle', menuWeeks: [menu.week], quantity: selected.reduce((n, item) => n + item.quantity, 0), guests: 0,
       total: selected.reduce((n, item) => n + item.quantity * item.priceCents, 0),
       details: ['A LA CARTE ONLY — no four-entree meal bundle', menu.label, ...selected.map(item => `${item.quantity} × ${item.label} (${item.size}), ${money(item.priceCents)} each`), `Pickup preference: ${pickup || 'Please confirm with Patrice'}`].join('\n'),
       notes: ['Separate a la carte request. Confirm availability, final total and pickup before payment.', document.getElementById('alaNotes').value.trim()].filter(Boolean).join('\n'), website: document.getElementById('alaWebsite').value };

@@ -11,6 +11,7 @@
 
 | Task | File or location |
 | --- | --- |
+| Permanent Saturday 2 p.m. Detroit cutoff | AGENTS.md; assets/js/ordering-policy.js; assets/js/availability.js |
 | Active monthly menu, prices, entree options | assets/js/menu-data.js |
 | Homepage, month notices, source script versions | index.html |
 | Bundle builder, favorites, estimates, review and submission | assets/js/main.js |
@@ -39,3 +40,5 @@ Website requests save to the private dashboard. Resend email and Pushover phone 
 Stripe checkout is not connected. Patrice must complete the sole-proprietor account setup, then checkout, payment-to-order matching and testing must be implemented before card payments go live. Current payments are arranged with Patrice after confirmation.
 
 Suggested conversation name: Plated by Patrice - Website & Orders. No new chat is required for monthly updates.
+
+For every monthly update, synchronize the published week allowlists in both existing Sites backends before publishing the menu. See AGENTS.md.
