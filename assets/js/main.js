@@ -1,5 +1,10 @@
 const REQUEST_ENDPOINT = 'https://plated-by-patrice-requests.dariouswaters.chatgpt.site/api/submit';
 async function submitWebsiteRequest(payload, button, status) {
+  if (payload.type === 'Bundle') {
+    window.PatriceAvailability.refresh();
+    const error = window.PatriceOrdering.validateMealRequest(payload, {bundleWeeks: window.PATRICE_MENUS.map(m=>m.week), aLaCarteWeeks: window.PATRICE_A_LA_CARTE ? [window.PATRICE_A_LA_CARTE.week] : []}, window.PatriceAvailability.now());
+    if (error) { status.dataset.state = 'error'; status.textContent = error; return false; }
+  }
   button.disabled = true;
   status.dataset.state = 'pending';
   status.textContent = 'Saving your request…';
@@ -18,6 +23,8 @@ async function submitWebsiteRequest(payload, button, status) {
     return false;
   }
 }
+;(async () => {
+await window.PatriceAvailability.ready;
 const navToggle = document.getElementById("navToggle");
 const navLinks = document.getElementById("navLinks");
 
@@ -61,7 +68,7 @@ if (menus.length && requestForm && requestReview) {
   const selectedWeeks = new Set();
   const states = new Map();
   const draftKey = "patrice-meal-request-v1";
-  const menuVersion = JSON.stringify(menus);
+  const menuVersion = window.PatriceAvailability.menuVersion;
   let requestId = crypto.randomUUID();
   let reference = `PBP-${requestId.slice(0, 8).toUpperCase()}`;
   const reviewedRequests = new Map();
@@ -675,7 +682,7 @@ if (menus.length && requestForm && requestReview) {
     setWeek(originalWeek);
     const request = readRequest();
     const customer = { name: nameInput.value.trim(), phone, allergies: document.getElementById("requestAllergies").value.trim(), notes: document.getElementById("requestNotes").value.trim() };
-    const requestData = { customer: customer.name, contact: phone, type: 'Bundle', quantity: request.bundleCount, guests: 0, total: request.totalCents,
+    const requestData = { customer: customer.name, contact: phone, type: 'Bundle', menuWeeks: request.weeks.map(w=>w.menu.week), quantity: request.bundleCount, guests: 0, total: request.totalCents,
       details: request.weeks.map(week => [week.menu.label, `Pickup preference: ${week.pickup || 'Please confirm'}`, ...week.bundles.flatMap((bundle, i) => [`Bundle ${i+1}:`, ...bundle.map(meal => `${meal.label}: ${meal.details.join('; ')}`)])].join('\n')).join('\n\n'),
       notes: [`Website estimate only; confirm price and availability.`, customer.allergies ? `ALLERGIES / DIETARY: ${customer.allergies}` : '', customer.notes].filter(Boolean).join('\n'), website: document.getElementById('requestWebsite').value };
     const fingerprint = JSON.stringify(requestData);
@@ -757,6 +764,29 @@ if (menus.length && requestForm && requestReview) {
   const day = monday.getUTCDay();
   monday.setUTCDate(monday.getUTCDate() + (day === 0 ? 1 : 1 - day));
   const week = monday.toISOString().slice(0, 10);
+  window.addEventListener('patrice:availability', () => {
+    const open = new Set(menus.map(m=>m.week));
+    for (const key of [...selectedWeeks]) if (!open.has(key)) selectedWeeks.delete(key);
+    for (const [key,state] of states) if (!open.has(key)) { state.node.remove(); states.delete(key); }
+    for (const select of [menuWeek, requestWeek]) for (const option of [...select.options]) if (!open.has(option.value)) option.remove();
+    for (const input of [...weekOptions.querySelectorAll('input')]) if (!open.has(input.value)) input.closest('label').remove();
+    websitePayload = null;
+    requestReview.hidden = true;
+    submitStatus.textContent = '';
+    submitButton.disabled = true;
+    if (menus.length) {
+      setWeek(open.has(activeMenu?.week) ? activeMenu.week : menus[0].week);
+      updateEstimate();
+      document.getElementById('requestDraftNotice').textContent = 'A menu week has closed. Its selections were removed; please review your remaining request.';
+    } else {
+      activeMenu = null;
+      document.getElementById('weeklyMenuCards').replaceChildren();
+      document.getElementById('requestCart').replaceChildren();
+      document.getElementById('requestSelections').replaceChildren();
+      document.getElementById('mobileBag').hidden = true;
+      try { sessionStorage.removeItem(draftKey); } catch {}
+    }
+  });
   const initialMenu = menus.find((menu) => menu.week === week) || menus.find((menu) => menu.week > week) || menus[menus.length - 1];
   selectedWeeks.add(initialMenu.week);
   let initialWeek = initialMenu.week;
@@ -817,3 +847,5 @@ for (const link of document.querySelectorAll("[data-open-catering]")) {
   link.addEventListener("click", () => { document.getElementById("catering-request").open = true; });
 }
 
+
+})();

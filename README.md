@@ -4,7 +4,7 @@ Static HTML/CSS/JS storefront hosted by GitHub Pages at https://www.platedbypatr
 
 ## Customer experience
 
-The homepage leads to the weekly menu, saved favorites, bundle builder, and catering. Orders are requested by Friday for Sunday pickup; Patrice confirms the pickup time, availability, dietary needs, and final price. No cutoff hour or pickup date is inferred. Gallery, real orders, owner story, and confirmed-order payment information remain available.
+The homepage leads to the weekly menu, saved favorites, bundle builder, and catering. Ordering closes every Saturday at exactly 2:00 p.m. America/Detroit for the labeled menu week; Patrice confirms the pickup time, availability, dietary needs, and final price. The cutoff uses the IANA time zone with daylight saving time; expired meal weeks are hidden and rejected by both backend services. Gallery, real orders, owner story, and confirmed-order payment information remain available.
 
 The builder has three editable steps: weeks and bundle quantities; four entree selections per bundle; contact and dietary notes. Review is a fourth stage with a separate submit action. All included weeks must be complete. Prices are integer cents; current menu upgrades determine the estimate. Copying an entree and duplicating bundles are supported. Text, download, and print alternatives remain available.
 
@@ -50,3 +50,5 @@ No build or install step. Serve with `python -m http.server 8000` for local prev
 
 Publish the exact checked source to the `main` branch; GitHub Pages performs the build and deployment. Keep CNAME unchanged.
 
+
+Permanent cutoff implementation and monthly publishing requirements: see AGENTS.md. Run `node --test tests/ordering-cutoff.test.cjs`.

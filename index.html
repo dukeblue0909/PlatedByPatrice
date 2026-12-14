@@ -40,7 +40,7 @@
   <div class="hero-media"><img src="assets/images/meal-prep-four-up.jpg" alt="Four freshly prepared Plated by Patrice meals" fetchpriority="high" /><span>From Patrice’s kitchen</span></div>
 </section>
 <div class="container"><div class="ordering-schedule" aria-label="Weekly ordering schedule">
-  <div><small>01 / ORDER BY</small><strong>Friday</strong><p>Place your weekly request by Friday.</p></div>
+  <div><small>01 / ORDER BY</small><strong>Saturday · 2:00 p.m.</strong><p>Detroit local time, for each menu week.</p></div>
   <div><small>02 / PICKUP</small><strong>Sunday</strong><p>Patrice will confirm your pickup time.</p></div>
   <div><small>03 / YOUR BUNDLE</small><strong>Any 4 entrees · $65</strong><p>Corned beef / salmon +$3 · Catfish +$2 per entree, when offered.</p></div>
 </div></div>
@@ -53,7 +53,9 @@
       <p>Choose a menu week, then mix and match four entrees per bundle. Submit your selections below. Patrice will confirm the details.</p>
     </div>
 
-    <p class="menu-note"><strong>December 2026 schedule:</strong> Bundles are available for the weeks of December 7, 14, and 21. No meal prep bundles the week of December 28.</p>
+    <p class="menu-note" id="menuAvailability" role="status" aria-live="polite">Checking available menus…</p>
+    <p class="menu-note" id="menuSchedule"></p>
+    <div id="bundleMenuContent" hidden>
 
     <div class="menu-week-picker">
       <label for="menuWeek">Choose your menu week</label>
@@ -63,11 +65,12 @@
     <div class="menu-banner" id="menuBanner">December 2026 Meal Prep &nbsp;|&nbsp; $65 per bundle &nbsp;|&nbsp; Choose any 4 entrees</div>
     <div class="menu-photo"><img src="assets/images/catering-spread-wide.jpg" alt="A spread of dishes from Patrice’s kitchen" loading="lazy" /><p>From our kitchen · Gallery photo; see the menu below for this week’s dishes.</p></div>
     <div class="menu-grid" id="weeklyMenuCards"></div>
-    <noscript><p class="menu-note">Text Patrice at <a href="sms:+13137271187">313-727-1187</a> for the December menus. Each $65 bundle includes four entrees; upgrades cost extra.</p></noscript>
+    <noscript><p class="menu-note">Enable JavaScript to see currently available menus, or text Patrice at <a href="sms:+13137271187">313-727-1187</a>. Weekly ordering closes Saturday at 2:00 p.m. Detroit time.</p></noscript>
 
     <p class="menu-note"><strong>Options change weekly.</strong> Patrice will confirm availability, your final price, and pickup time by text.</p>
     <div class="menu-cta"><a id="buildSelectedMenu" href="#order" class="btn btn-primary">Build This Week’s Bundle &rarr;</a></div>
-    <details class="payment-details" id="a-la-carte">
+    </div>
+    <details class="payment-details" id="a-la-carte" hidden>
       <summary>December 21 a la carte: soup &amp; chili · $6 per 16 oz container</summary>
       <form id="aLaCarteForm" class="request-card">
         <h3>Separate soup &amp; chili request</h3>
@@ -91,27 +94,27 @@
   </div>
 </section>
 
-<section id="favorites" class="favorites-section"><div class="container">
+<section id="favorites" class="favorites-section"><div id="mealFavorites" hidden><div class="container">
   <div class="favorites-heading"><div><span class="section-tag">Your favorites, ready for next time</span><h2>Your usual, in a few taps.</h2><p>Name and save a complete bundle in the builder below. Bring it back when those dishes return.</p></div><a href="#order" class="btn btn-primary">Build your first favorite &rarr;</a></div>
   <p class="device-notice">Optional and free. Favorites stay in this browser on this device; no account is needed. Only meal choices and the name you give your bundle are saved. Avoid saving on a shared device. Clearing browser data removes favorites.</p>
   <div id="favoriteList" class="favorite-list"></div><p id="favoriteStatus" role="status" aria-live="polite"></p>
   <noscript><p>Enable JavaScript to save favorites, or text Patrice at <a href="sms:+13137271187">313-727-1187</a>.</p></noscript>
-</div></section>
+</div></div></section>
 
 <section class="order-section" id="order">
   <div class="container">
     <div class="section-head">
       <span class="section-tag">Let's Get Cooking</span>
       <h2>Good food. A few easy steps.</h2>
-      <p>Order by Friday for Sunday pickup. Patrice will confirm availability, your final price, and pickup time before you pay.</p>
+      <p>Order before Saturday at 2:00 p.m. Detroit time for Sunday pickup. Patrice will confirm availability, your final price, and pickup time before you pay.</p>
     </div>
 
-    <div class="request-layout">
+    <div class="request-layout" id="bundleBuilder" hidden>
       <div class="request-card">
         <nav id="builderProgress" class="builder-progress" aria-label="Bundle builder progress"></nav>
         <form id="textRequestForm" novalidate hidden>
           <h3>Your meal prep request</h3>
-          <p class="request-intro">Choose your weeks, customize your meals, then review and send. Order by Friday for Sunday pickup; Patrice confirms your pickup time.</p>
+          <p class="request-intro">Choose your weeks, customize your meals, then review and send. Order before Saturday at 2:00 p.m. Detroit time for Sunday pickup; Patrice confirms your pickup time.</p>
           <div class="request-fields">
             <div class="request-field">
               <label for="requestName">Your name <span>(required)</span></label>
@@ -268,7 +271,7 @@
 <section id="faq" class="alt-bg">
   <div class="container faq-content">
     <div class="section-head"><span class="section-tag">Before you order</span><h2>A few helpful answers.</h2></div>
-    <details class="payment-details"><summary>When should I order?</summary><p>Send your meal prep request by Friday for Sunday pickup. Choose from the menu weeks listed above. Patrice confirms availability before your order is final.</p></details>
+    <details class="payment-details"><summary>When should I order?</summary><p>Send your meal prep request before Saturday at 2:00 p.m. Detroit local time for Sunday pickup. Ordering closes at exactly 2:00 p.m. for that menu week, including separately priced soup and chili. Choose from the menu weeks listed above. Patrice confirms availability before your order is final.</p></details>
     <details class="payment-details"><summary>Where and when do I pick up?</summary><p>You can include a preferred Sunday pickup time with your request. Patrice will confirm the pickup time and location directly with you.</p></details>
     <details class="payment-details"><summary>Can I request changes for allergies or dietary needs?</summary><p>Add these details to your request before submitting. Patrice will check what is possible and confirm with you. Submitting a note does not guarantee an accommodation.</p></details>
     <details class="payment-details"><summary>When do I pay?</summary><p>Wait for Patrice to confirm availability and your final total. No payment is collected by the request forms. After confirmation, arrange payment directly with Patrice.</p></details>
@@ -370,9 +373,11 @@
   <p>Weekly meal prep &amp; catering &middot; <a href="sms:+13137271187">Text 313-727-1187</a></p>
 </footer>
 
-<script src="assets/js/menu-data.js?v=december-2026-1"></script>
-<script src="assets/js/main.js?v=ordering-refinements-20261130"></script>
-<script src="assets/js/a-la-carte.js?v=december-2026-1"></script>
+<script src="assets/js/menu-data.js?v=cutoff-20261214"></script>
+<script src="assets/js/ordering-policy.js?v=cutoff-20261214"></script>
+<script src="assets/js/availability.js?v=cutoff-20261214"></script>
+<script src="assets/js/main.js?v=cutoff-20261214"></script>
+<script src="assets/js/a-la-carte.js?v=cutoff-20261214"></script>
 </body>
 </html>
 
