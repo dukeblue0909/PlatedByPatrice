@@ -10,13 +10,11 @@ The builder has three editable steps: weeks and bundle quantities; four entree s
 
 ## Menus
 
-**Current: December 2026.** Start with [the project index](docs/PROJECT-INDEX.md) for file locations and the monthly update checklist, or [the menu archive](menus/README.md) for dated release notes.
+**Current: January 2027.** Start with [the project index](docs/PROJECT-INDEX.md) for file locations and the monthly update checklist, or [the menu archive](menus/README.md) for dated release notes.
 
-`assets/js/menu-data.js` drives the menu, required choices, estimates, and requests. December 7, 14 and 21, 2026 are available at $65 per four-entree bundle. December 28 has no bundles and is excluded from choices. Exact upgrade prices and source notes are in [the December release](menus/2026/12-December/README.md).
+`assets/js/menu-data.js` drives the menu, required choices, estimates, and requests. January 4, 11, 18 and 25, 2027 are available at $65 per four-entree bundle until their respective Saturday cutoff. Exact upgrade prices and source notes are in [the January release](menus/2027/01-January/README.md). No separate à la carte items were specified.
 
-December 21 soup and plain chili are separately priced at $6 per 16 oz container. Their independent form uses `assets/js/a-la-carte.js`; they never count as bundle entrees. No bundle purchase is required. They use the same private request workflow and alerts, and no payment is collected.
-
-The dated menu defaults using the Detroit calendar, with Sundays opening the upcoming Monday. Outside the supplied date range it shows the next available menu or the last supplied menu; explicit week labels and confirmation requirements remain visible. Add new dated menus and update the schedule notice when rolling forward. Do not infer availability from an old menu.
+The dated menu defaults using the Detroit calendar, with Sundays opening the upcoming Monday. When no open menus remain it shows New menus coming soon; explicit week labels and confirmation requirements remain visible. Add new dated menus and update the schedule notice when rolling forward. Do not infer availability from an old menu.
 
 ## Favorites and privacy
 

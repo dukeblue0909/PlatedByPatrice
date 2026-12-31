@@ -47,3 +47,20 @@ test('last week and a la carte disappear, empty state replaces builder',()=>{
  const h=availabilityHarness('2026-12-26T18:59:00Z');assert(h.window.PATRICE_A_LA_CARTE);h.advance('2026-12-26T19:00:00Z');
  assert.equal(h.window.PATRICE_MENUS.length,0);assert.equal(h.window.PATRICE_A_LA_CARTE,null);assert.equal(h.nodes.get('a-la-carte').hidden,true);assert.equal(h.nodes.get('bundleBuilder').hidden,true);assert.equal(h.nodes.get('menuAvailability').textContent,'New menus coming soon');
 });
+
+test('January 2027 archived menu data, prices and deadlines match release catalog',()=>{
+ const w={}; const context={window:w}; vm.createContext(context);
+ vm.runInContext(fs.readFileSync(path.join(root,'menus/2027/01-January/menu-data.js'),'utf8'),context);
+ const jan=JSON.parse(fs.readFileSync(path.join(root,'menus/2027/01-January/menu-catalog.json'),'utf8'));
+ assert.deepEqual(Array.from(w.PATRICE_MENUS,m=>m.week),jan.bundleWeeks);
+ assert.equal(w.PATRICE_A_LA_CARTE,null);
+ for(const menu of w.PATRICE_MENUS){
+  assert.equal(menu.priceCents,6500);assert.equal(menu.mealCount,4);assert.equal(menu.entrees.length,3);
+  const t=p.cutoffAt(menu.week),req={type:'Bundle',menuWeeks:[menu.week],details:menu.label+'\nBundle 1'};
+  assert.equal(new Date(t).toISOString().slice(11,19),'19:00:00');
+  assert.equal(p.validateMealRequest(req,jan,t-60000),null);
+  assert.equal(p.validateMealRequest(req,jan,t-1),null);
+  assert(p.validateMealRequest(req,jan,t));
+  assert(p.validateMealRequest({...req,details:'A LA CARTE ONLY\n'+req.details},jan,t-1));
+ }
+});

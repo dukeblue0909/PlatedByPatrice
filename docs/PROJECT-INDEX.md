@@ -18,6 +18,7 @@
 | Separate soup/chili requests | assets/js/a-la-carte.js |
 | Styling and responsive layout | assets/css/style.css |
 | Monthly release notes and archives | menus/README.md |
+| January 2027 details | menus/2027/01-January/README.md |
 | December 2026 details | menus/2026/12-December/README.md |
 | Private original menu documents | Plated by Patrice / Menus / YEAR / MONTH-Name |
 
